@@ -22,7 +22,7 @@ On the storefront form and on the GraphQL `createCustomer` and `createCustomerV2
 
 - **Disposable email domains.** A bundled list of 211 throwaway mail services (`etc/disposable_domains.txt`), such as mailinator.com, guerrillamail.com, yopmail.com and 10minutemail.com. Subdomains are matched too. You can add your own domains and allow domains in the admin. The allow list wins.
 - **Accounts per IP address.** Default 5 new accounts per IP in 60 minutes. The count is kept in the Magento cache.
-- **Links in names.** A first or last name that contains `http`, `www.`, a domain such as `example.com`, or `{{` is refused.
+- **Links in names.** A first or last name that contains `http:`, `https:`, `www.`, `{{`, a link such as `example.de/page`, or a domain with one of 17 common endings (`.com`, `.net`, `.org`, `.ru`, `.shop` and so on) is refused. A bare domain with another ending, such as `example.de`, is not caught.
 
 A refused storefront post goes back to the registration page with the message "We could not create your account. Please try again." A refused GraphQL call gets the same text as a GraphQL input error. The message is the same for every reason, so bots learn nothing from it.
 
